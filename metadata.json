@@ -1,0 +1,6 @@
+{
+  "name": "Skatepad",
+  "description": "An interactive prompt composer featuring a cute idle skateboarding companion that cruises, ollies, and reacts along the text area border.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
