@@ -20,6 +20,8 @@ const ACTIVITIES: ActivityTriggerType[] = [
   'buildigloo',
   'toastmallow',
   'lighttree',
+  'movecamp',
+  'santa',
   'spin',
   'flurry',
 ];
@@ -38,7 +40,7 @@ export const TrickLabPanel: React.FC<TrickLabPanelProps> = ({
             Pond activities
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Trigger slap shots, kite gusts, fish catches, igloo blocks, marshmallow toasting, tree lights, spins, or fresh snowflurry bursts live above.
+            Trigger Santa flybys, hooked fish catches, camp pack-ups, slap shots, kite gusts, marshmallow toasting, tree lights, spins, or snowflurry bursts live above.
           </p>
         </div>
         {lastMoment && (
@@ -48,13 +50,13 @@ export const TrickLabPanel: React.FC<TrickLabPanelProps> = ({
         )}
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {ACTIVITIES.map((action) => (
           <button
             key={action}
             type="button"
             onClick={() => onTriggerActivity(action)}
-            className="text-left p-4 rounded-2xl bg-white dark:bg-[#161920] border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/60 transition-colors cursor-pointer"
+            className="text-left p-3.5 rounded-2xl bg-white dark:bg-[#161920] border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/60 transition-colors cursor-pointer"
           >
             <div className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
               {ACTIVITY_LABELS[action]}

@@ -45,7 +45,7 @@ const SCENE_OPTIONS: { id: SceneMode; label: string }[] = [
   { id: 'tree', label: 'Tree' },
 ];
 
-const PALETTE_LIST: IcePaletteId[] = ['glacial', 'midnight', 'dusk', 'aurora'];
+const PALETTE_LIST: IcePaletteId[] = ['glacial', 'midnight', 'dusk', 'aurora', 'crimson'];
 
 export const PromptComposer: React.FC<PromptComposerProps> = ({
   value,
@@ -135,9 +135,13 @@ export const PromptComposer: React.FC<PromptComposerProps> = ({
     : undefined;
 
   const rimGlowShadow = !isThawed
-    ? isDark
-      ? '0 0 0 1px rgba(186,230,253,0.22), 0 18px 46px -18px rgba(56,189,248,0.28)'
-      : '0 0 0 1px rgba(255,255,255,0.8), 0 16px 38px -18px rgba(14,165,233,0.26)'
+    ? settings.palette === 'crimson'
+      ? isDark
+        ? '0 0 0 1px rgba(254,202,202,0.24), 0 18px 46px -18px rgba(220,38,38,0.34)'
+        : '0 0 0 1px rgba(255,255,255,0.85), 0 16px 38px -18px rgba(220,38,38,0.24)'
+      : isDark
+        ? '0 0 0 1px rgba(186,230,253,0.22), 0 18px 46px -18px rgba(56,189,248,0.28)'
+        : '0 0 0 1px rgba(255,255,255,0.8), 0 16px 38px -18px rgba(14,165,233,0.26)'
     : undefined;
 
   return (

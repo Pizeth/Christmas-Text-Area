@@ -16,11 +16,35 @@ export interface AnimalPose {
   holdingKite?: boolean;
   holdingRod?: boolean;
   rodBend?: number; // 0 relaxed to 1 fish bite bend
+  rodLift?: number; // 0 resting to 1.15 raised high to hoist caught fish
   carryingBlock?: boolean;
+  carryingPack?: boolean;
+  carryingBucket?: boolean;
   holdingMallow?: boolean;
   mallowToast?: number; // 0 white to 1 golden-toasted
   carryingOrnament?: boolean;
   goalCheer?: boolean;
+}
+
+/** Exact offset from animal feet (0,0) to the fishing rod tip, accounting for bend, lift, lean, and facing. */
+export function getFishingRodTipOffset(
+  rodBend: number,
+  rodLift: number,
+  lean: number,
+  facing: 1 | -1
+): { dx: number; dy: number } {
+  const localTipX = 27 - rodBend * 4;
+  const localTipY = -24 + rodBend * 18;
+  const liftRad = (-rodLift * 68 * Math.PI) / 180;
+  const lx = 8 + localTipX * Math.cos(liftRad) - localTipY * Math.sin(liftRad);
+  const ly = -13 + localTipX * Math.sin(liftRad) + localTipY * Math.cos(liftRad);
+
+  // Rotate around body pivot (0, -10) by lean degrees
+  const leanRad = (lean * Math.PI) / 180;
+  const rx = lx * Math.cos(leanRad) - (ly + 10) * Math.sin(leanRad);
+  const ry = lx * Math.sin(leanRad) + (ly + 10) * Math.cos(leanRad) - 10;
+
+  return { dx: rx * facing, dy: ry };
 }
 
 interface LakeAnimalProps {
@@ -49,7 +73,10 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
     holdingKite = false,
     holdingRod = false,
     rodBend = 0,
+    rodLift = 0,
     carryingBlock = false,
+    carryingPack = false,
+    carryingBucket = false,
     holdingMallow = false,
     mallowToast = 0,
     carryingOrnament = false,
@@ -70,6 +97,7 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
     action === 'hockey' ||
     action === 'kite' ||
     action === 'build' ||
+    action === 'move' ||
     action === 'decorate'
       ? Math.abs(Math.sin(stridePhase)) * 1.9
       : action === 'nap'
@@ -261,13 +289,14 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
     </g>
   );
 
-  // Cute curved fishing rod for ice fishing
+  // Cute curved fishing rod that actually lifts up and back when reeling in a fish!
   const drawFishingRod = () => {
     const bendY = -28 + rodBend * 13;
     const tipX = 27 - rodBend * 4;
     const tipY = -24 + rodBend * 18;
+    const liftAngle = -rodLift * 68;
     return (
-      <g transform="translate(8, -13)">
+      <g transform={`translate(8, -13) rotate(${liftAngle})`}>
         <path
           d={`M 0 0 Q 14 ${bendY} ${tipX} ${tipY}`}
           fill="none"
@@ -281,6 +310,48 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
       </g>
     );
   };
+
+  // Tiny canvas hiking backpack + rolled blanket worn while packing up and relocating!
+  const drawBackpack = () => (
+    <g transform="translate(-10.5, -14.5)">
+      <rect
+        x={-5.6}
+        y={-6}
+        width={6.8}
+        height={10.5}
+        rx={2.2}
+        fill="#D97706"
+        stroke={stroke}
+        strokeWidth={1.0}
+      />
+      <rect
+        x={-5.8}
+        y={-8.4}
+        width={7.2}
+        height={3.6}
+        rx={1.8}
+        fill="#10B981"
+        stroke={stroke}
+        strokeWidth={0.9}
+      />
+      <line x1={-4.6} y1={-0.8} x2={0.2} y2={-0.8} stroke="#78350F" strokeWidth={1.1} />
+    </g>
+  );
+
+  // Portable red fish bucket carried by otter while relocating between fishing holes
+  const drawCarriedBucket = () => (
+    <g transform="translate(11.5, -7)">
+      <path d="M -3.5 -6.5 Q 0 -10.5 3.5 -6.5" fill="none" stroke="#CBD5E1" strokeWidth={1.0} />
+      <path
+        d="M -4 -6 L 4 -6 L 3.3 1.5 L -3.3 1.5 Z"
+        fill="#EF4444"
+        stroke={stroke}
+        strokeWidth={0.85}
+        strokeLinejoin="round"
+      />
+      <ellipse cx={0} cy={-6} rx={4} ry={1.1} fill="#FCA5A5" stroke={stroke} strokeWidth={0.65} />
+    </g>
+  );
 
   // Frosted snow block carried while building the igloo
   const drawSnowBlock = () => (
@@ -588,6 +659,7 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
               <ellipse cx={0} cy={0} rx={3.1} ry={4.8} fill="#F8FAFC" stroke={stroke} strokeWidth={1.2} />
             </g>
 
+            {carryingPack && drawBackpack()}
             {carryingBlock && drawSnowBlock()}
             {isCocoa && drawCocoaMug(13.5, -12.5)}
           </g>
@@ -674,7 +746,9 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
               <ellipse cx={0} cy={0} rx={2.5} ry={4.0} fill="#92400E" stroke={stroke} strokeWidth={1.1} />
             </g>
 
+            {carryingPack && drawBackpack()}
             {holdingRod && drawFishingRod()}
+            {carryingBucket && drawCarriedBucket()}
             {isCocoa && drawCocoaMug(12.2, -12.5)}
           </g>
         )}
@@ -752,9 +826,18 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
             />
             <circle cx={-23 - sway * 0.5} cy={-15} r={3.4} fill="#451A03" />
 
-            {/* Cozy boots */}
-            <ellipse cx={-3.5} cy={-1.5} rx={3.6} ry={2.2} fill="#451A03" stroke={stroke} strokeWidth={0.9} />
-            <ellipse cx={4.2} cy={-1.5} rx={3.6} ry={2.2} fill="#451A03" stroke={stroke} strokeWidth={0.9} />
+            {/* Cozy boots when sitting by fire, silver skates while traveling across ice! */}
+            {action === 'roast' ? (
+              <>
+                <ellipse cx={-3.5} cy={-1.5} rx={3.6} ry={2.2} fill="#451A03" stroke={stroke} strokeWidth={0.9} />
+                <ellipse cx={4.2} cy={-1.5} rx={3.6} ry={2.2} fill="#451A03" stroke={stroke} strokeWidth={0.9} />
+              </>
+            ) : (
+              <>
+                {drawSkate(-4.2 + backLegSwing, -1.2)}
+                {drawSkate(4.4 + frontLegSwing, -1.2)}
+              </>
+            )}
 
             {/* Rounded cream-trimmed ears */}
             <circle cx={-8.8} cy={-24.8} r={4.0} fill="#FFFFFF" stroke={stroke} strokeWidth={1.15} />
@@ -794,6 +877,7 @@ export const LakeAnimal: React.FC<LakeAnimalProps> = ({
               <ellipse cx={0} cy={0} rx={2.6} ry={4.0} fill="#451A03" stroke={stroke} strokeWidth={1.0} />
             </g>
 
+            {carryingPack && drawBackpack()}
             {holdingMallow && drawMarshmallowStick()}
           </g>
         )}

@@ -315,6 +315,44 @@ class IceAudioEngine {
       osc.stop(t + 0.36);
     });
   }
+
+  // Light sparkling sleigh bells for Santa's flyby
+  public playSleighBells() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const jingles = [
+      { t: 0.0, f: 2093 },
+      { t: 0.09, f: 2349 },
+      { t: 0.18, f: 2637 },
+      { t: 0.28, f: 2093 },
+      { t: 0.38, f: 2637 },
+      { t: 0.49, f: 3136 },
+    ];
+    jingles.forEach(({ t: offset, f }) => {
+      const t = now + offset;
+      const osc = ctx.createOscillator();
+      const harm = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      harm.type = 'triangle';
+      osc.frequency.setValueAtTime(f, t);
+      harm.frequency.setValueAtTime(f * 2.01, t);
+
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.018, t + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.26);
+
+      osc.connect(gain);
+      harm.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      harm.start(t);
+      osc.stop(t + 0.28);
+      harm.stop(t + 0.28);
+    });
+  }
 }
 
 export const iceAudio = new IceAudioEngine();

@@ -37,6 +37,7 @@ const SWIRL_ACTIONS: ActivityTriggerType[] = [
   'buildigloo',
   'toastmallow',
   'lighttree',
+  'movecamp',
   'flurry',
 ];
 

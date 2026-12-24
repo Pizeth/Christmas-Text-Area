@@ -26,7 +26,7 @@ const SCENE_CARDS: { id: SceneMode; title: string; note: string }[] = [
   { id: 'tree', title: 'Tree decor', note: 'Snowy owl hanging ornaments & lighting the star' },
 ];
 
-const PALETTES: IcePaletteId[] = ['glacial', 'midnight', 'dusk', 'aurora'];
+const PALETTES: IcePaletteId[] = ['glacial', 'midnight', 'dusk', 'aurora', 'crimson'];
 
 const HOCKEY_POSE: AnimalPose = {
   facing: 1,

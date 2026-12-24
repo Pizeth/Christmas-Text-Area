@@ -18,7 +18,7 @@ export type SceneMode =
 
 export type PondMode = 'auto' | 'always';
 
-export type IcePaletteId = 'glacial' | 'midnight' | 'dusk' | 'aurora';
+export type IcePaletteId = 'glacial' | 'midnight' | 'dusk' | 'aurora' | 'crimson';
 
 export type IceAction =
   | 'glide'
@@ -35,6 +35,7 @@ export type IceAction =
   | 'tumble'
   | 'cocoa'
   | 'wave'
+  | 'move'
   | 'nap';
 
 export type NavTab = 'prompt' | 'activities' | 'customize' | 'history';
@@ -149,6 +150,28 @@ export const ICE_PALETTES: Record<IcePaletteId, IcePalette> = {
     cloudLight: 'rgba(255, 255, 255, 0.48)',
     cloudDark: 'rgba(153, 246, 228, 0.12)',
   },
+  crimson: {
+    id: 'crimson',
+    label: 'Christmas red',
+    swatch: '#DC2626',
+    bgLight:
+      'radial-gradient(ellipse at 50% 48%, #F8D4D8 0%, #FCE7E9 58%, #FFF5F5 100%)',
+    bgDark:
+      'radial-gradient(ellipse at 50% 52%, #2B0E14 0%, #4A1620 54%, #7A2330 86%, #B03A48 100%)',
+    rimLight: 'rgba(255, 255, 255, 0.92)',
+    rimDark: 'rgba(254, 202, 202, 0.54)',
+    crackLight: 'rgba(255, 255, 255, 0.86)',
+    crackDark: 'rgba(254, 226, 226, 0.6)',
+    sheenLight: 'rgba(255, 255, 255, 0.6)',
+    sheenDark: 'rgba(254, 202, 202, 0.2)',
+    trailLight: 'rgba(255, 255, 255, 0.92)',
+    trailDark: 'rgba(254, 226, 226, 0.45)',
+    borderLight: 'rgba(248, 113, 113, 0.68)',
+    borderDark: 'rgba(252, 165, 165, 0.5)',
+    accent: '#DC2626',
+    cloudLight: 'rgba(255, 255, 255, 0.5)',
+    cloudDark: 'rgba(254, 202, 202, 0.14)',
+  },
 };
 
 export interface LakeSettings {
@@ -194,6 +217,8 @@ export type ActivityTriggerType =
   | 'buildigloo'
   | 'toastmallow'
   | 'lighttree'
+  | 'movecamp'
+  | 'santa'
   | 'spin'
   | 'flurry';
 
@@ -209,6 +234,8 @@ export const ACTIVITY_LABELS: Record<ActivityTriggerType, string> = {
   buildigloo: 'Add snow block',
   toastmallow: 'Toast mallow',
   lighttree: 'Decorate tree',
+  movecamp: 'Move camp',
+  santa: 'Santa flyby',
   spin: 'Pirouette',
   flurry: 'Snow flurry',
 };
@@ -216,10 +243,12 @@ export const ACTIVITY_LABELS: Record<ActivityTriggerType, string> = {
 export const ACTIVITY_DESCRIPTIONS: Record<ActivityTriggerType, string> = {
   slapshot: 'Penguin and fox clash sticks and rip the puck across the ice.',
   kitegust: 'Crisp wind gust lifts the soaring diamond kite higher.',
-  catchfish: 'Otter reels up a leaping silver fish with icy splashes.',
+  catchfish: 'Otter braces, raises the rod, and reels a hooked fish into the bucket.',
   buildigloo: 'Polar bear stacks another block onto the glowing igloo.',
   toastmallow: 'Red panda roasts a marshmallow golden over warm embers.',
   lighttree: 'Snowy owl hangs another glowing ornament & lights the star.',
+  movecamp: 'Everyone packs up their gear and skates camp across the pond.',
+  santa: 'Santa glides high overhead with Rudolph and his reindeer team.',
   spin: 'A twirling figure-skate spin with crisp frost shavings.',
   flurry: 'Whirlwind of crisp snowflakes drifting across the frozen lake.',
 };
